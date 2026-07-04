@@ -21,6 +21,7 @@ public sealed class StoriesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status502BadGateway)]
     [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+    [ProducesResponseType(StatusCodes.Status504GatewayTimeout)]
     public async Task<IActionResult> GetBestStories([FromQuery(Name = "n")] int count, CancellationToken cancellationToken)
     {
         try
@@ -39,6 +40,10 @@ public sealed class StoriesController : ControllerBase
         catch (HttpRequestException)
         {
             return StatusCode(StatusCodes.Status502BadGateway, new { error = "Hacker News API is unavailable." });
+        }
+        catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            return StatusCode(StatusCodes.Status504GatewayTimeout, new { error = "Hacker News API request timed out." });
         }
     }
 }

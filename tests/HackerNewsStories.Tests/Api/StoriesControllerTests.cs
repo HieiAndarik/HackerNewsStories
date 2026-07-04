@@ -69,6 +69,19 @@ public class StoriesControllerTests
     }
 
     [Fact]
+    public async Task GetBestStories_ShouldReturn504_WhenHackerNewsApiTimesOut()
+    {
+        _useCase.Setup(u => u.ExecuteAsync(It.IsAny<int>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new TaskCanceledException("The request was canceled due to the configured HttpClient.Timeout"));
+
+        var controller = new StoriesController(_useCase.Object);
+        var result = await controller.GetBestStories(5, CancellationToken.None);
+
+        var status = result.Should().BeOfType<ObjectResult>().Subject;
+        status.StatusCode.Should().Be(StatusCodes.Status504GatewayTimeout);
+    }
+
+    [Fact]
     public void Constructor_ShouldThrow_WhenUseCaseIsNull()
     {
         var act = () => new StoriesController(null!);

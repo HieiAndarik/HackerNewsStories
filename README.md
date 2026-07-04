@@ -88,7 +88,8 @@ App starts -> warm-up fetches beststories.json + all story details -> cache popu
 |--------|------|
 | `400 Bad Request` | Invalid `n` |
 | `502 Bad Gateway` | Hacker News API unavailable (`HttpRequestException`) |
-| `503 Service Unavailable` | Circuit breaker open (`BrokenCircuitException`) |
+| 503 Service Unavailable | Circuit breaker open (BrokenCircuitException) |
+| 504 Gateway Timeout | Hacker News API request timed out (TaskCanceledException from HttpClient.Timeout, not client cancellation) |
 
 ## Configuration
 

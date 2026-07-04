@@ -37,7 +37,11 @@ public sealed class HackerNewsCacheWarmupHostedService : IHostedService
             await _cacheWarmupService.WarmupAsync(cancellationToken);
             _logger.LogInformation("Hacker News cache warm-up completed.");
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
         {
             _logger.LogWarning(ex, "Hacker News cache warm-up failed. The API will populate the cache on demand.");
         }

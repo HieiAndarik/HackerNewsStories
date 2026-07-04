@@ -86,6 +86,19 @@ public class StoriesApiIntegrationTests : IClassFixture<WebApplicationFactory<Pr
         response.StatusCode.Should().Be(HttpStatusCode.ServiceUnavailable);
     }
 
+    [Fact]
+    public async Task GetBestStories_ShouldReturn504_WhenHackerNewsApiTimesOut()
+    {
+        var gateway = new Mock<IHackerNewsGateway>();
+        gateway.Setup(g => g.GetBestStoryIdsAsync(It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new TaskCanceledException("The request was canceled due to the configured HttpClient.Timeout"));
+
+        var client = CreateClient(gateway);
+        var response = await client.GetAsync("/api/stories/best?n=5");
+
+        response.StatusCode.Should().Be(HttpStatusCode.GatewayTimeout);
+    }
+
     private HttpClient CreateClient(Mock<IHackerNewsGateway> gateway)
     {
         return _factory.WithWebHostBuilder(builder =>
