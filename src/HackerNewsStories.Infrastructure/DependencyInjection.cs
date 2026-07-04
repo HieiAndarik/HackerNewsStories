@@ -1,6 +1,7 @@
 using System.Net;
 using HackerNewsStories.Application.Interfaces;
 using HackerNewsStories.Application.UseCases;
+using HackerNewsStories.Infrastructure.Caching;
 using HackerNewsStories.Infrastructure.Concurrency;
 using HackerNewsStories.Infrastructure.HackerNews;
 using HackerNewsStories.Infrastructure.Options;
@@ -25,7 +26,9 @@ public static class DependencyInjection
         });
 
         services.AddSingleton<IHackerNewsGateway, HackerNewsGateway>();
+        services.AddSingleton<ICacheWarmupService, CacheWarmupService>();
         services.AddSingleton<IGetBestStoriesUseCase, GetBestStoriesUseCase>();
+        services.AddHostedService<HackerNewsCacheWarmupHostedService>();
 
         services
             .AddHttpClient(HackerNewsApiConstants.HttpClientName, client =>
