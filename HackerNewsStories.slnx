@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HackerNewsStories.Api/HackerNewsStories.Api.csproj" />
+    <Project Path="src/HackerNewsStories.Application/HackerNewsStories.Application.csproj" />
+    <Project Path="src/HackerNewsStories.Domain/HackerNewsStories.Domain.csproj" />
+    <Project Path="src/HackerNewsStories.Infrastructure/HackerNewsStories.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HackerNewsStories.Tests/HackerNewsStories.Tests.csproj" />
+  </Folder>
+</Solution>
